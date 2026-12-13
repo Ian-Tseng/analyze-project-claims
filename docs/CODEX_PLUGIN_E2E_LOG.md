@@ -91,3 +91,16 @@ Do not describe that outcome as automatic analysis.
   `8d40d743827122900d5b93eff2058dbaca328ac7158e5e980d3c7caa5c800533`.
 - Not observed: `/hooks` trust of the v0.18.1 handler hash, a live Stop-hook
   receipt or continuation, and new-thread activation of the replaced plugin.
+
+## 2026-12-13 v0.18.2 release
+
+- Release: `v0.18.2` at `a702322733a1a5f99868234adc52e459b9b865ca`,
+  published 2026-12-13T04:25:57Z, GitHub immutable, `gh release verify`
+  passed. The README plugin instructions now point to `--ref v0.18.2`.
+- Not observed: Codex plugin installation or replacement at `--ref v0.18.2`,
+  `codex plugin list` showing 0.18.2, installed-tree comparison, `/hooks`
+  trust of the handler hash, a live Stop-hook receipt or continuation, and
+  new-thread activation. The installed Codex plugin, if any, remains at its
+  previously recorded version until a separate install is observed.
+- The v0.18.2 Claude Code live-host result is in
+  [the Claude Code log](CLAUDE_CODE_E2E_LOG.md#v0182-live-host-result).

@@ -1,5 +1,49 @@
 # Claude Code End-to-End Evidence Log
 
+## v0.18.2 live-host result
+
+**PASS FOR ONE LIVE SESSION - CLIENT DISCOVERY AND INVOCATION OBSERVED.** On
+2026-12-13 (Asia/Taipei), the immutable public v0.18.2 release was installed
+into the owner's real Claude Code user scope, not an isolated home. A running
+Claude Code 2.1.321 session listed the skill with the v0.18.2 description and
+invoked it from the installed path. This is the first recorded observation of
+Claude client discovery and real invocation; earlier releases recorded both as
+NOT OBSERVED. It covers one host and one session.
+
+| Field | Observed value |
+| --- | --- |
+| Operating system | Microsoft Windows NT 10.0.26300, x64 |
+| GitHub CLI | 2.97.0 (2026-07-31) |
+| Claude Code | 2.1.321 |
+| Release | `v0.18.2`, published 2026-12-13T04:25:57Z |
+| Release commit | `a702322733a1a5f99868234adc52e459b9b865ca` ([PR #43](https://github.com/Ian-Tseng/analyze-project-claims/pull/43)) |
+| Release state | GitHub immutable (`isImmutable: true`); `gh release verify v0.18.2` passed |
+| Tag protection | Ruleset `Protect version release tags` active; update and deletion rules; no bypass actor; release immutability enabled before publication |
+| PR CI | [Run 49065839652](https://github.com/Ian-Tseng/analyze-project-claims/actions/runs/49065839652): six passing jobs |
+| Main CI | [Run 49066210417](https://github.com/Ian-Tseng/analyze-project-claims/actions/runs/49066210417): six passing jobs on the exact merge commit |
+| Local tests | 588 run: 585 passed, 3 skipped; focused evidence-bound tests 45 passed |
+| Install | `gh skill install Ian-Tseng/analyze-project-claims analyze-project-claims --agent claude-code --scope user`; unpinned |
+| Installed path | `%USERPROFILE%\.claude\skills\analyze-project-claims` |
+| Package digest | `bbab4238d9f50590e77e36a0ec129b8f9e7c360e69ef57c19ed30150ebeea47d` |
+
+| Gate | Status | Direct observation |
+| --- | --- | --- |
+| Publish dry-run on released `main` | PASS | `Dry run complete.` with no warnings. |
+| Claude-targeted install | PASS | One user-scope, unpinned copy; `package-version.json` reports 0.18.2. |
+| Installed package integrity | PASS | `verify-package` returned `PACKAGE_VERIFIED` with the digest above. |
+| Update rediscovery | PASS | `gh skill update analyze-project-claims --dry-run` returned `All skills are up to date.` |
+| Claude client discovery | PASS (one session) | The running session's skill list showed `analyze-project-claims` with the v0.18.2 description ending "handing a recommended next action to the matching installed skill". |
+| Real Claude invocation | PASS (one session) | The skill was invoked through the Skill tool and loaded from the installed path above. |
+| Next-action routing | OBSERVED ONCE | A quick audit of the v0.18.2 release claims produced three next actions: one was invoked (`gstack-document-release`, which produced this entry), and two were recommended with no matching skill. One case does not establish routing reliability. |
+| Consent-gated update maintenance | NOT AVAILABLE | `update_policy.py doctor` returned `NATIVE_GH_UNAVAILABLE`: `gh` is not on the script's trusted PATH, so automatic update checks do not run on this host. Manual `gh skill update` works. |
+| Live replacement | NOT OBSERVED | No later version exists; an up-to-date dry-run does not install one. |
+| Codex target | NOT OBSERVED | See [the Codex log](CODEX_PLUGIN_E2E_LOG.md). |
+
+v0.18.2 adds `references/skill-routing.md`: after an audit, each recommended
+next action is handed to the installed skill that owns that kind of work, or
+named for the user when authority is missing. Routing never widens authority,
+is one hop only and does not continue the repair loop.
+
 ## v0.18.1 public distribution result
 
 **PARTIAL PASS - DISTRIBUTION E2E PASSED; RUNTIME NOT OBSERVED.** On
