@@ -1,0 +1,28 @@
+{
+  "accepted_map_id": "component-map-93a64339ad3d",
+  "action": "drift_detected",
+  "candidate_map_id": "component-map-795f8447b100",
+  "changes": {
+    "added_components": [],
+    "added_elements": [],
+    "changed_components": [],
+    "changed_elements": [],
+    "contract_changes": [],
+    "removed_components": [],
+    "removed_elements": [],
+    "source_changes": [
+      {
+        "fields": [
+          "sha256"
+        ],
+        "source": "docs/CODEX_PLUGIN_E2E_LOG.md"
+      }
+    ]
+  },
+  "integrity": {
+    "canonical_payload_sha256": "2c88cb12cde8e4c045ac7fcb308ed3adc02defa9727698405d9bb0e2ba204a43"
+  },
+  "recorded_at_utc": "2026-12-13T06:37:19.730932Z",
+  "scan_id": "20261213T063719730932Z-91083249",
+  "schema_version": "1.0"
+}

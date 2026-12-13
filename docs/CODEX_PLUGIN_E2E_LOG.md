@@ -139,3 +139,17 @@ Do not describe that outcome as automatic analysis.
 - Fix: v0.18.3 replaces `commandWindows` with a command that has no double
   quotes and whose `-c` body has no spaces. The hook logic is unchanged.
 - Not observed here: a live Codex Stop event on the v0.18.3 hook.
+
+## 2026-12-13 v0.18.3 release
+
+- Release: `v0.18.3` at `01da5fa58c0a5fa877a3e46d486838f39baae099` (PR #46),
+  published 2026-12-13T06:36:37Z, GitHub immutable, `gh release verify`
+  passed. CI passed on all six cells for that exact `main` commit.
+- Released `hooks/hooks.json` carries the quote-free `commandWindows`. From
+  the release tarball, `tests/test_plugin_bundle.py` passed on Windows,
+  including the `[COMSPEC, "/d", "/c", commandWindows]` lifecycle subtest, and
+  `verify-package` returned `PACKAGE_VERIFIED` with digest
+  `ef432fe209ee1db430322135b88eaeb4bda31c371e10596f2e73f75d94c1c47c`.
+- Not observed: Codex plugin replacement at `--ref v0.18.3`, `/hooks` trust
+  of the new handler hash, and a live Codex Stop event without
+  "hook: Stop Failed".
