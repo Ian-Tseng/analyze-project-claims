@@ -110,6 +110,12 @@ tree plus `hooks/hooks.json`. There is no duplicated skill copy. Add the
 repository marketplace and install the plugin using the current Codex plugin
 workflow, then review the exact hook in `/hooks` before trusting it.
 
+On Windows, Codex runs `commandWindows` as `cmd.exe /C <command>`, passing the
+command as one argument. The command therefore contains no double quotes and
+its Python `-c` body no spaces; plugin paths come only from `PLUGIN_ROOT` and
+`PLUGIN_DATA`, so spaces and shell metacharacters in them stay data. It is not
+PowerShell syntax.
+
 The adapter:
 
 - uses only official `last_assistant_message`, `session_id`, `turn_id`, and

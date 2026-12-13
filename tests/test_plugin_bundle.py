@@ -34,12 +34,20 @@ class CodexPluginBundleTests(unittest.TestCase):
         self.assertIn("PLUGIN_DATA", handler["command"])
         self.assertIn("PLUGIN_ROOT", handler["commandWindows"])
         self.assertIn("PLUGIN_DATA", handler["commandWindows"])
+        # Codex passes commandWindows to cmd.exe /C as one argv element. Standard
+        # argv quoting escapes embedded double quotes as \", which cmd.exe does
+        # not understand, so the handler must carry no double quotes and its
+        # Python body no whitespace.
+        self.assertNotIn('"', handler["commandWindows"])
+        launcher, separator, body = handler["commandWindows"].partition(" -c ")
+        self.assertEqual((launcher, separator), ("py -3", " -c "))
+        self.assertEqual(body.split(), [body])
         serialized = json.dumps(handler).lower()
         self.assertNotIn("transcript", serialized)
         self.assertNotIn("http", serialized)
 
     @unittest.skipUnless(os.name == "nt", "Windows hook shell regression")
-    def test_windows_stop_hook_runs_real_receipt_lifecycle_in_both_shells(self) -> None:
+    def test_windows_stop_hook_runs_real_receipt_lifecycle_through_cmd(self) -> None:
         scripts = ROOT / "skills" / "analyze-project-claims" / "scripts"
         sys.path.insert(0, str(scripts))
         try:
@@ -67,9 +75,13 @@ class CodexPluginBundleTests(unittest.TestCase):
             plugin_root = Path(temporary) / ("plugin" + special)
             target_scripts = plugin_root / "skills" / "analyze-project-claims" / "scripts"
             shutil.copytree(scripts, target_scripts, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+            comspec = os.environ.get("COMSPEC", "cmd.exe")
+            # "codex-argv" runs the handler the way Codex does: cmd.exe /C with the
+            # command as one argv element, so subprocess applies standard argv
+            # quoting to it. "cmd-raw" appends the command to a raw command line.
             for shell, prefix in (
-                ("cmd", [os.environ.get("COMSPEC", "cmd.exe"), "/d", "/c"]),
-                ("powershell", ["powershell.exe", "-NoLogo", "-NoProfile", "-NonInteractive", "-Command"]),
+                ("codex-argv", [comspec, "/d", "/c"]),
+                ("cmd-raw", [comspec, "/d", "/c"]),
             ):
                 with self.subTest(shell=shell):
                     data = Path(temporary) / (shell + " data" + special)
@@ -78,7 +90,7 @@ class CodexPluginBundleTests(unittest.TestCase):
                     def invoke(payload: dict) -> dict:
                         result = subprocess.run(
                             (subprocess.list2cmdline(prefix) + " " + handler["commandWindows"])
-                            if shell == "cmd" else [*prefix, handler["commandWindows"]],
+                            if shell == "cmd-raw" else [*prefix, handler["commandWindows"]],
                             input=json.dumps(payload), text=True, encoding="utf-8",
                             capture_output=True, env=environment, cwd=temporary,
                             timeout=15, creationflags=subprocess.CREATE_NO_WINDOW,
