@@ -4,6 +4,22 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.18.2] - 2026-12-13
+
+- Route recommended next actions to specialist skills. A new
+  `references/skill-routing.md` maps each recommended action to the installed
+  skill that owns that kind of work (debugging, code review, security, QA,
+  plan review, experiment monitoring, manuscript checks, shipping). The skill
+  invokes it when the user asked for the work or project instructions say to
+  route, and the action is within current authority; otherwise it names the
+  skill and the exact request. The handoff brief carries claim IDs, evidence,
+  success and failure signals and authority. A routed result is new evidence,
+  not acceptance. Routing never widens authority, is one hop only, routes each
+  action at most once and does not continue the repair loop.
+- The return's next-action item now includes its skill handoff, and the
+  description names handing an action to a matching installed skill. The
+  `SKILL.md` body stays at 499 lines. Adds `tests/test_skill_routing.py`.
+
 ## [0.18.1] - 2026-11-26
 
 - Fix the Windows quality-loop state lock. `msvcrt.LK_LOCK` gives up after ten
