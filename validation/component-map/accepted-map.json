@@ -1,5 +1,5 @@
 {
-  "accepted_at_utc": "2026-12-13T05:02:44.105666Z",
+  "accepted_at_utc": "2026-12-13T06:26:21.043431Z",
   "authority": [
     ".agents/plugins/marketplace.json",
     ".codex-plugin/plugin.json",
@@ -2460,16 +2460,16 @@
       ]
     }
   ],
-  "created_at_utc": "2026-12-13T05:02:21.584823Z",
+  "created_at_utc": "2026-12-13T05:43:31.263179Z",
   "integrity": {
-    "canonical_payload_sha256": "2075add503d68ef4a71b37906c9356b00559afe0161aba5dfadd6782b150f3b5"
+    "canonical_payload_sha256": "4ceb16b42e26495bd1fc67b749a68dc5182b47f91669afb7099e15e11fb4e9db"
   },
-  "map_id": "component-map-4dbeb20bd885",
+  "map_id": "component-map-93a64339ad3d",
   "map_state": "accepted",
   "mapper_version": "1.3.0",
   "objective": "Map claim-gate building, freezing and evaluation while preserving existing coverage and human acceptance boundaries.",
-  "origin_scan_id": "20261213T050221584823Z-633fa84d",
-  "previous_map_id": "component-map-1f52e3e614fa",
+  "origin_scan_id": "20261213T054331263179Z-664b71d3",
+  "previous_map_id": "component-map-4dbeb20bd885",
   "schema_version": "1.0",
   "scope": [
     ".agents/plugins/marketplace.json",
@@ -2643,7 +2643,7 @@
     {
       "exists": true,
       "kind": "file",
-      "sha256": "5beda4be1980e19d951a3ba02d3fa92feef76b49b0531fe04cfe5b0755d82b0e",
+      "sha256": "72a787e39c3537daf6a869189f5017ac5be9b7d8610614e14a3491518926079b",
       "source": ".codex-plugin/plugin.json"
     },
     {
@@ -2691,13 +2691,13 @@
     {
       "exists": true,
       "kind": "file",
-      "sha256": "5719be32c439b6b7febfb6f11380b568ba4764ec36c8311bb66586a9073d1b86",
+      "sha256": "e34a72e880f28dfff51b7034752863e0814ef963b4856a4ccdcd395c2052c102",
       "source": "CHANGELOG.md"
     },
     {
       "exists": true,
       "kind": "file",
-      "sha256": "5d31e652d09398898ba3391a784a3b4886785923d835c174def3ada273a4cda8",
+      "sha256": "2d85d4763b122429cfefc6d31a19e86a1887127fdc4b6528b52cb477b50758fe",
       "source": "CITATION.cff"
     },
     {
@@ -2721,7 +2721,7 @@
     {
       "exists": true,
       "kind": "file",
-      "sha256": "e54cd2ca572d48f2dadb24e1a96c4c8357fa05796c534e3459cbfcaa03f6d0cf",
+      "sha256": "ebd43b288a77863edde6a0ea04a8daeaa5b4def2113660cec47a4da018ca999f",
       "source": "README.md"
     },
     {
@@ -2733,7 +2733,7 @@
     {
       "exists": true,
       "kind": "file",
-      "sha256": "39be4fc0749ae78834e31efb93c0b657412b78a172deb31ad5e4dba1bcd009f3",
+      "sha256": "0f006a55b47a70e58f4f05e6ee2b8b86139bd8ce9f31485cc13b2cc570dd9b17",
       "source": "VERSION"
     },
     {
@@ -2775,7 +2775,7 @@
     {
       "exists": true,
       "kind": "file",
-      "sha256": "cb3e06b3c9dbfc97c0be75388825d86d444dc27f5e7c40231bc813848a7a2eb5",
+      "sha256": "34677be7ea299799b5947093db7935842a7a4c76b17cd84bd11ef68bff8ad728",
       "source": "docs/CODEX_PLUGIN_E2E_LOG.md"
     },
     {
@@ -2865,7 +2865,7 @@
     {
       "exists": true,
       "kind": "file",
-      "sha256": "4989a970666d60b3b99517f058bbdbc81db778a50ac364aa6b6a602501a2cd8f",
+      "sha256": "ca9f2c1feb6130941fc867661f5efcfd7f7582d15eeb1d4a5bc5af3a49e187dd",
       "source": "docs/SKILL_QUALITY_LOOP.md"
     },
     {
@@ -3219,7 +3219,7 @@
     {
       "exists": true,
       "kind": "file",
-      "sha256": "5837c80450184c46faa76c26c53901582d369d09814b63827adf7a45aae498be",
+      "sha256": "53f9343a1f1e186378f4ee9234ea774031b8bed2d958c5582f06f734827bf56b",
       "source": "hooks/hooks.json"
     },
     {
@@ -3261,7 +3261,7 @@
     {
       "exists": true,
       "kind": "directory",
-      "sha256": "6cdca8fd1c0ee000f8815726bc388eb7e4ad80fd37110d5edec453e36ea95fbd",
+      "sha256": "45c618e6e5e8c087020025a02b56c7fa13ba825d0ed1f5f8cc59d54fcdced92b",
       "source": "skills/analyze-project-claims"
     },
     {
@@ -3447,13 +3447,13 @@
     {
       "exists": true,
       "kind": "file",
-      "sha256": "b550a9c3141d6f020ed90983a9805eb57c1c8d876e32db61f4af5b78bad6fb86",
+      "sha256": "be5c9aadaf180d8d215462ee85cbc3beba3d975e4d3ad8c86f4c2fa328ea017c",
       "source": "skills/analyze-project-claims/references/package-manifest.json"
     },
     {
       "exists": true,
       "kind": "file",
-      "sha256": "42aabd807a0d8829358fcbd765d5498ef1e99a9f7157515f9c69f4721e1e624b",
+      "sha256": "bb4c04126bbaa8f17f68c33e45b6f4331c7a9be52f84d0f8e16361dbdfa5762f",
       "source": "skills/analyze-project-claims/references/package-version.json"
     },
     {
@@ -3987,7 +3987,7 @@
     {
       "exists": true,
       "kind": "file",
-      "sha256": "869883502b19b3795e2ec711c2221870a675ee8075c3af35283b9e553e976ec0",
+      "sha256": "cdb160e922c2b76156d5a0d4c6713b48cfd06888f2e8d512cd0109696cebc69e",
       "source": "tests/test_plugin_bundle.py"
     },
     {
