@@ -123,3 +123,19 @@ Do not describe that outcome as automatic analysis.
   release entry above for installation only.
 - Not observed: `/hooks` trust of the v0.18.2 handler hash, a live Stop-hook
   receipt or continuation, and new-thread activation or invocation in Codex.
+
+## 2026-12-13 v0.18.2 Windows Stop-hook failure
+
+- Host: Codex CLI 0.175.0 on Windows with the v0.18.2 plugin installed.
+- Observed: every session ended with "hook: Stop" followed by
+  "hook: Stop Failed".
+- Cause: Codex runs `commandWindows` as `cmd.exe /C <command>` with the
+  command as one argument. Standard argument quoting escaped the command's
+  embedded double quotes as `\"`, which `cmd.exe` does not understand, so
+  Python received a broken `-c` string and exited 1 with
+  `SyntaxError: unterminated string literal`. Running the same list from
+  Python reproduced it; PowerShell `-Command` and the raw command line that
+  the 0.18.2 test used did not.
+- Fix: v0.18.3 replaces `commandWindows` with a command that has no double
+  quotes and whose `-c` body has no spaces. The hook logic is unchanged.
+- Not observed here: a live Codex Stop event on the v0.18.3 hook.

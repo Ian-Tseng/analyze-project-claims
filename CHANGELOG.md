@@ -4,6 +4,24 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.18.3] - 2026-12-13
+
+- Fix the Windows Codex `Stop` hook. Codex runs `commandWindows` as
+  `cmd.exe /C <command>` with the command as one argument, so standard
+  argument quoting escaped its embedded double quotes as `\"`, which `cmd.exe`
+  does not understand. Python received a broken `-c` string and every session
+  ended with "hook: Stop Failed" (`SyntaxError: unterminated string literal`).
+  The Windows command now has no double quotes and its `-c` body no spaces; it
+  still reads `PLUGIN_ROOT` and `PLUGIN_DATA` only from the environment. The
+  POSIX `command` is unchanged. The plugin hook hash changes, so Codex asks
+  for the hook to be trusted again.
+- `tests/test_plugin_bundle.py` now runs the hook the way Codex does
+  (`[COMSPEC, "/d", "/c", commandWindows]`) through directories whose names
+  contain shell metacharacters, and checks that the Windows command has no
+  double quotes. Both checks fail on the 0.18.2 command. The PowerShell
+  `-Command` case is removed: Codex does not run `commandWindows` through
+  PowerShell, and the new command is not PowerShell syntax.
+
 ## [0.18.2] - 2026-12-13
 
 - Route recommended next actions to specialist skills. A new
