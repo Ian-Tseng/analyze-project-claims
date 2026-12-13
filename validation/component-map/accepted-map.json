@@ -1,5 +1,5 @@
 {
-  "accepted_at_utc": "2026-11-26T14:29:01.567240Z",
+  "accepted_at_utc": "2026-12-13T04:13:35.111837Z",
   "authority": [
     ".agents/plugins/marketplace.json",
     ".codex-plugin/plugin.json",
@@ -2460,16 +2460,16 @@
       ]
     }
   ],
-  "created_at_utc": "2026-11-26T14:25:49.277130Z",
+  "created_at_utc": "2026-12-13T04:02:58.991050Z",
   "integrity": {
-    "canonical_payload_sha256": "2f0354b830e743edcc57ada5b4ea0c68bf0f37f4f0951f6a81fd55ee830725ef"
+    "canonical_payload_sha256": "612ac7cea4327b1ed6a6a07316e3e4a37ffef2378ab6f07f1dc89c54a9a36e66"
   },
-  "map_id": "component-map-5a382f6fcf33",
+  "map_id": "component-map-87d36d3287fd",
   "map_state": "accepted",
   "mapper_version": "1.3.0",
   "objective": "Map claim-gate building, freezing and evaluation while preserving existing coverage and human acceptance boundaries.",
-  "origin_scan_id": "20261126T142549277130Z-415b901b",
-  "previous_map_id": "component-map-54a86efc8685",
+  "origin_scan_id": "20261213T040258991050Z-c098efcc",
+  "previous_map_id": "component-map-5a382f6fcf33",
   "schema_version": "1.0",
   "scope": [
     ".agents/plugins/marketplace.json",
@@ -2632,7 +2632,7 @@
     "validation/README.md"
   ],
   "skill_name": "analyze-project-claims",
-  "skill_sha256": "bc35bb4f89484c984d4d3d072cea1ef21a342206eba768baa0a15bfbeb0d38b8",
+  "skill_sha256": "09db09661cef9d8593153833f941b97c2b3f73dae92e55ccb05d99459829903c",
   "source_snapshot": [
     {
       "exists": true,
@@ -2643,7 +2643,7 @@
     {
       "exists": true,
       "kind": "file",
-      "sha256": "82529029002b074f8c8c9f907df972386837283094c4854a2fd2db20187e335f",
+      "sha256": "5beda4be1980e19d951a3ba02d3fa92feef76b49b0531fe04cfe5b0755d82b0e",
       "source": ".codex-plugin/plugin.json"
     },
     {
@@ -2691,13 +2691,13 @@
     {
       "exists": true,
       "kind": "file",
-      "sha256": "9c550950b1cd15114864981675f9cfb24f3a57d264945949e20fe8d1ee7bca68",
+      "sha256": "5719be32c439b6b7febfb6f11380b568ba4764ec36c8311bb66586a9073d1b86",
       "source": "CHANGELOG.md"
     },
     {
       "exists": true,
       "kind": "file",
-      "sha256": "42176157877a8518cf5865c8f55b2a504309f3d8e41a24e913704bb00acb44ec",
+      "sha256": "5d31e652d09398898ba3391a784a3b4886785923d835c174def3ada273a4cda8",
       "source": "CITATION.cff"
     },
     {
@@ -2721,7 +2721,7 @@
     {
       "exists": true,
       "kind": "file",
-      "sha256": "64b39911c8110a10e04b64f5753332ac78c178fb4e17307625cb88b5e11a7451",
+      "sha256": "b4806e8fe3a6050fbe295a91b7d64d9d429291fae93551170377e1d2cba987e3",
       "source": "README.md"
     },
     {
@@ -2733,7 +2733,7 @@
     {
       "exists": true,
       "kind": "file",
-      "sha256": "8c4f8ce50ab1421660989085e44e8012b1b9b2ade360d9deb845cba94733cd56",
+      "sha256": "39be4fc0749ae78834e31efb93c0b657412b78a172deb31ad5e4dba1bcd009f3",
       "source": "VERSION"
     },
     {
@@ -3261,13 +3261,13 @@
     {
       "exists": true,
       "kind": "directory",
-      "sha256": "96205d39c8d176258725b57952fea556bc1564270769bfe7d08b613b9aa08c29",
+      "sha256": "6cdca8fd1c0ee000f8815726bc388eb7e4ad80fd37110d5edec453e36ea95fbd",
       "source": "skills/analyze-project-claims"
     },
     {
       "exists": true,
       "kind": "file",
-      "sha256": "bc35bb4f89484c984d4d3d072cea1ef21a342206eba768baa0a15bfbeb0d38b8",
+      "sha256": "09db09661cef9d8593153833f941b97c2b3f73dae92e55ccb05d99459829903c",
       "source": "skills/analyze-project-claims/SKILL.md"
     },
     {
@@ -3447,13 +3447,13 @@
     {
       "exists": true,
       "kind": "file",
-      "sha256": "cbfe70ef0b20211e7c04ff35674bac0af2dfdfd7e89dd6f015b0fa2a167ed328",
+      "sha256": "b550a9c3141d6f020ed90983a9805eb57c1c8d876e32db61f4af5b78bad6fb86",
       "source": "skills/analyze-project-claims/references/package-manifest.json"
     },
     {
       "exists": true,
       "kind": "file",
-      "sha256": "f97814b02d991eb0d8927a9739f6f20d1400b805860c27478187dbc43f0bd816",
+      "sha256": "42aabd807a0d8829358fcbd765d5498ef1e99a9f7157515f9c69f4721e1e624b",
       "source": "skills/analyze-project-claims/references/package-version.json"
     },
     {
