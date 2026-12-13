@@ -104,3 +104,22 @@ Do not describe that outcome as automatic analysis.
   previously recorded version until a separate install is observed.
 - The v0.18.2 Claude Code live-host result is in
   [the Claude Code log](CLAUDE_CODE_E2E_LOG.md#v0182-live-host-result).
+
+## 2026-12-13 v0.18.2 Windows plugin installation
+
+- Host: Codex CLI 0.175.0 on Windows NT 10.0.26300.
+- Replacement: the marketplace was removed and re-added at `--ref v0.18.2`
+  (previously `v0.18.1`), then `codex plugin add` installed
+  `analyze-project-claims@ian-tseng-analyze-project-claims`.
+- `codex plugin list --marketplace ian-tseng-analyze-project-claims --json`
+  showed version 0.18.2, installed and enabled; only the `0.18.2` cache
+  directory remained.
+- The installed `skills/` tree is byte-identical to `git archive v0.18.2
+  skills` (ignoring `__pycache__`), and `verify-package` returned
+  `PACKAGE_VERIFIED` with digest
+  `bbab4238d9f50590e77e36a0ec129b8f9e7c360e69ef57c19ed30150ebeea47d`, the
+  same digest as the Claude Code install.
+- This supersedes the "Codex plugin installation ... not observed" line in the
+  release entry above for installation only.
+- Not observed: `/hooks` trust of the v0.18.2 handler hash, a live Stop-hook
+  receipt or continuation, and new-thread activation or invocation in Codex.

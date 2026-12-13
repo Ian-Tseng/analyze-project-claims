@@ -1,0 +1,28 @@
+{
+  "accepted_map_id": "component-map-007958172dc7",
+  "action": "drift_detected",
+  "candidate_map_id": "component-map-1f52e3e614fa",
+  "changes": {
+    "added_components": [],
+    "added_elements": [],
+    "changed_components": [],
+    "changed_elements": [],
+    "contract_changes": [],
+    "removed_components": [],
+    "removed_elements": [],
+    "source_changes": [
+      {
+        "fields": [
+          "sha256"
+        ],
+        "source": "README.md"
+      }
+    ]
+  },
+  "integrity": {
+    "canonical_payload_sha256": "9fada37513483449bc1d9510eaca60b71a871ad6e0e803f9fbd5182174e3ff2a"
+  },
+  "recorded_at_utc": "2026-12-13T05:00:55.198251Z",
+  "scan_id": "20261213T050055198251Z-1bbfceca",
+  "schema_version": "1.0"
+}

@@ -1,0 +1,30 @@
+{
+  "accepted_map_id": "component-map-4dbeb20bd885",
+  "action": "checked_unchanged",
+  "artifacts": {
+    "accepted_map": "accepted-map.json",
+    "candidate": null,
+    "delta": null
+  },
+  "candidate_map_id": null,
+  "changes": {
+    "added_components": [],
+    "added_elements": [],
+    "changed_components": [],
+    "changed_elements": [],
+    "contract_changes": [],
+    "removed_components": [],
+    "removed_elements": [],
+    "source_changes": []
+  },
+  "event_id": "20261213T050245544170Z-d0578ca9",
+  "integrity": {
+    "canonical_payload_sha256": "81b2a85ffa30ba1c9916f5e85fe4d4ed323ef9051983d1624510b09555b0f69c"
+  },
+  "map_state_after": "accepted",
+  "map_state_before": "accepted",
+  "mapper_version": "1.3.0",
+  "recorded_at_utc": "2026-12-13T05:02:45.544170Z",
+  "schema_version": "1.0",
+  "skill_sha256": "09db09661cef9d8593153833f941b97c2b3f73dae92e55ccb05d99459829903c"
+}

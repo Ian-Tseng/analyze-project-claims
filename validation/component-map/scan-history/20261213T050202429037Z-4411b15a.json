@@ -1,0 +1,24 @@
+{
+  "accepted_map_id": "component-map-1f52e3e614fa",
+  "action": "accepted_candidate",
+  "artifacts": {
+    "accepted_map": "accepted-map.json",
+    "archived_previous": "accepted-history/20261213T050202429037Z-4411b15a-component-map-007958172dc7.json",
+    "candidate": "candidates/20261213T050055198251Z-1bbfceca-component-map-1f52e3e614fa.json"
+  },
+  "candidate_map_id": "component-map-1f52e3e614fa",
+  "changes": {
+    "accepted_candidate": "component-map-1f52e3e614fa",
+    "archived_previous": "component-map-007958172dc7"
+  },
+  "event_id": "20261213T050202429037Z-4411b15a",
+  "integrity": {
+    "canonical_payload_sha256": "0614ae8a22b281275ee99e7c46c73f33ee9c547900ce0e8dc04deb9c9086d61c"
+  },
+  "map_state_after": "accepted",
+  "map_state_before": "accepted",
+  "mapper_version": "1.3.0",
+  "recorded_at_utc": "2026-12-13T05:02:02.429037Z",
+  "schema_version": "1.0",
+  "skill_sha256": "09db09661cef9d8593153833f941b97c2b3f73dae92e55ccb05d99459829903c"
+}
