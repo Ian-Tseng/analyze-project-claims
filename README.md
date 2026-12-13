@@ -109,6 +109,9 @@ safe claim, scientific and publication boundary, next action, and unresolved
 uncertainty. The skill never silently turns `unknown`, `failed`, or
 `not_tested` into a pass. See the
 [lifecycle receipt guide](docs/LIFECYCLE_RECEIPT_GUIDE.md).
+Each next action goes to the matching installed skill, such as debugging or
+code review, or is named for you when it needs approval
+([skill routing](skills/analyze-project-claims/references/skill-routing.md)).
 
 ## Example
 
