@@ -1,6 +1,6 @@
 ---
 name: analyze-project-claims
-description: Analyze a project as a connected system of objectives, claims, assumptions, evidence, counterevidence, dependencies, risks, lifecycle states, and decisions. Use when assessing project health or direction; checking inconsistencies; interpreting a product-lifecycle verification receipt or bounded skill-quality receipt; auditing research evidence, experiment status, completion markers, paper-table eligibility, RAG transition artifacts, leakage, split integrity, manifest consumption, or claim boundaries; deciding whether to continue, validate, redesign, pause, or stop; or repairing active claims without rewriting historical evidence.
+description: Analyze a project as a connected system of objectives, claims, assumptions, evidence, counterevidence, dependencies, risks, lifecycle states, and decisions. Use when assessing project health or direction; checking inconsistencies; interpreting a product-lifecycle verification receipt or bounded skill-quality receipt; auditing research evidence, experiment status, completion markers, paper-table eligibility, RAG transition artifacts, leakage, split integrity, manifest consumption, or claim boundaries; deciding whether to continue, validate, redesign, pause, or stop; repairing active claims without rewriting historical evidence; or handing a recommended next action to the matching installed skill.
 license: MIT
 ---
 
@@ -290,7 +290,7 @@ Return:
 2. compact inconsistency table;
 3. strongest safe claim;
 4. scientific and acceptance boundary;
-5. recommended repair or next experiment;
+5. recommended repair or next experiment, with its skill handoff;
 6. unresolved uncertainty.
 
 Use:
@@ -298,6 +298,8 @@ Use:
 ```text
 finding | evidence | status | safest interpretation | required repair
 ```
+
+Then read [skill routing](references/skill-routing.md) and hand each recommended action to the matching installed skill, or name the skill and request for the user. Routing never widens authority, is one hop only, and does not continue the repair loop.
 
 ## Interpret lifecycle receipts
 

@@ -1,0 +1,78 @@
+{
+  "accepted_map_id": "component-map-5a382f6fcf33",
+  "action": "drift_detected",
+  "candidate_map_id": "component-map-87d36d3287fd",
+  "changes": {
+    "added_components": [],
+    "added_elements": [],
+    "changed_components": [],
+    "changed_elements": [],
+    "contract_changes": [
+      "skill_sha256"
+    ],
+    "removed_components": [],
+    "removed_elements": [],
+    "source_changes": [
+      {
+        "fields": [
+          "sha256"
+        ],
+        "source": ".codex-plugin/plugin.json"
+      },
+      {
+        "fields": [
+          "sha256"
+        ],
+        "source": "CHANGELOG.md"
+      },
+      {
+        "fields": [
+          "sha256"
+        ],
+        "source": "CITATION.cff"
+      },
+      {
+        "fields": [
+          "sha256"
+        ],
+        "source": "README.md"
+      },
+      {
+        "fields": [
+          "sha256"
+        ],
+        "source": "VERSION"
+      },
+      {
+        "fields": [
+          "sha256"
+        ],
+        "source": "skills/analyze-project-claims"
+      },
+      {
+        "fields": [
+          "sha256"
+        ],
+        "source": "skills/analyze-project-claims/SKILL.md"
+      },
+      {
+        "fields": [
+          "sha256"
+        ],
+        "source": "skills/analyze-project-claims/references/package-manifest.json"
+      },
+      {
+        "fields": [
+          "sha256"
+        ],
+        "source": "skills/analyze-project-claims/references/package-version.json"
+      }
+    ]
+  },
+  "integrity": {
+    "canonical_payload_sha256": "8bad8cfbdfe0db79a78126cb299ea560c2db1b0d00d33d3178c782ffa9892338"
+  },
+  "recorded_at_utc": "2026-12-13T04:02:58.991050Z",
+  "scan_id": "20261213T040258991050Z-c098efcc",
+  "schema_version": "1.0"
+}
