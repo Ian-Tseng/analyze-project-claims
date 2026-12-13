@@ -139,3 +139,21 @@ Do not describe that outcome as automatic analysis.
 - Fix: v0.18.3 replaces `commandWindows` with a command that has no double
   quotes and whose `-c` body has no spaces. The hook logic is unchanged.
 - Not observed here: a live Codex Stop event on the v0.18.3 hook.
+
+## 2026-12-13 v0.18.3 Windows Stop-hook failure
+
+- Host: Codex CLI 0.175.0 on Windows with the v0.18.3 plugin installed, the
+  hook trusted in `/hooks` and enabled.
+- Observed: every session still ended with "hook: Stop" followed by
+  "hook: Stop Failed" about 0.3 s later. A logging `py.cmd` placed first on
+  `PATH` was never called.
+- Cause: Codex 0.175 runs plugin command hooks through its environment
+  executor, which on Windows wraps the command as
+  `[Console]::In.ReadLine() | <command>` in PowerShell `-Command`
+  (`codex-rs/core/src/hook_environment_executor.rs` at `rust-v0.175.0`; a
+  `cmd` shell is refused there). PowerShell cannot parse the v0.18.3 command
+  (`Missing argument in parameter list`), so `py` never starts. The v0.18.3
+  diagnosis that Codex used `cmd.exe /C` with argv quoting was wrong.
+- Fix: v0.18.4 uses `cmd --% /d /c py -3 "%PLUGIN_ROOT%\...\skill_quality_loop.py"
+  ... "%PLUGIN_DATA%\skill-quality" hook-stop`, which parses in PowerShell and
+  in `cmd.exe /C "<command>"`. The hook logic is unchanged.

@@ -7,7 +7,7 @@
           {
             "type": "command",
             "command": "python3 \"$PLUGIN_ROOT/skills/analyze-project-claims/scripts/skill_quality_loop.py\" --format json --state-dir \"$PLUGIN_DATA/skill-quality\" hook-stop",
-            "commandWindows": "py -3 -c o,r,s=map(__import__,('os','runpy','sys'));p=o.path.join(o.environ['PLUGIN_ROOT'],'skills','analyze-project-claims','scripts','skill_quality_loop.py');s.path.insert(0,o.path.dirname(p));s.argv=[p,'--format','json','--state-dir',o.path.join(o.environ['PLUGIN_DATA'],'skill-quality'),'hook-stop'];r.run_path(p,run_name='__main__')",
+            "commandWindows": "cmd --% /d /c py -3 \"%PLUGIN_ROOT%\\skills\\analyze-project-claims\\scripts\\skill_quality_loop.py\" --format json --state-dir \"%PLUGIN_DATA%\\skill-quality\" hook-stop",
             "timeout": 5,
             "statusMessage": "Checking bounded skill receipt"
           }
