@@ -38,7 +38,12 @@ class CodexPluginBundleTests(unittest.TestCase):
         # its local runner uses cmd.exe /C "<command>". PowerShell's
         # stop-parsing token hands the rest to cmd.exe verbatim, and without
         # /s cmd.exe keeps the quotes around both paths.
-        self.assertTrue(handler["commandWindows"].startswith("cmd --% /d /c py -3 "))
+        # Codex's elevated Windows sandbox runs hooks as another user, for whom
+        # the per-user py launcher registry is empty; ANALYZE_PROJECT_CLAIMS_PYTHON
+        # names an interpreter that user can run, otherwise py -3 is used.
+        self.assertTrue(handler["commandWindows"].startswith(
+            'cmd --% /d /c if defined ANALYZE_PROJECT_CLAIMS_PYTHON ("%ANALYZE_PROJECT_CLAIMS_PYTHON%" '))
+        self.assertIn(") else (py -3 ", handler["commandWindows"])
         self.assertNotIn("/s", handler["commandWindows"].lower().split())
         self.assertNotIn("$env:", handler["commandWindows"])
         serialized = json.dumps(handler).lower()
@@ -88,13 +93,25 @@ class CodexPluginBundleTests(unittest.TestCase):
                 "if ($LASTEXITCODE) { exit $LASTEXITCODE }\n"
                 "exit 1"
             )
+            # Without py on PATH only the override can start Python, so the
+            # "override" runs prove it is used; the default runs use py -3.
+            windows_dir = os.path.normcase(os.environ.get("SystemRoot", r"C:\Windows"))
+            no_py_path = os.pathsep.join(
+                entry for entry in os.environ.get("PATH", "").split(os.pathsep)
+                if os.path.normcase(entry.rstrip("\\")) != windows_dir and "WindowsApps" not in entry
+            )
             for shell, launch in (
                 ("codex-powershell", ["powershell.exe", "-NoProfile", "-Command", powershell_script]),
                 ("codex-cmd", f'"{comspec}" /C "{command}"'),
             ):
-                with self.subTest(shell=shell):
-                    data = Path(temporary) / (shell + " data" + special)
+              for mode in ("default", "override"):
+                with self.subTest(shell=shell, mode=mode):
+                    data = Path(temporary) / (shell + " " + mode + " data" + special)
                     environment = dict(os.environ, PLUGIN_ROOT=str(plugin_root), PLUGIN_DATA=str(data))
+                    environment.pop("ANALYZE_PROJECT_CLAIMS_PYTHON", None)
+                    if mode == "override":
+                        environment["ANALYZE_PROJECT_CLAIMS_PYTHON"] = sys.executable
+                        environment["PATH"] = no_py_path
 
                     def invoke(payload: dict) -> dict:
                         result = subprocess.run(

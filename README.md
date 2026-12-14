@@ -57,21 +57,21 @@ Choose this instead of the standalone install when you want the optional
 `Stop` receipt hook:
 
 ```powershell
-codex plugin marketplace add Ian-Tseng/analyze-project-claims --ref v0.18.4
+codex plugin marketplace add Ian-Tseng/analyze-project-claims --ref v0.18.5
 codex plugin add analyze-project-claims@ian-tseng-analyze-project-claims
 ```
 
-This installs the v0.18.4 tag, which includes claim gates. If the marketplace
+This installs the v0.18.5 tag. If the marketplace
 is already registered at an older tag or commit, first run
 `codex plugin marketplace remove ian-tseng-analyze-project-claims`; a refresh
 keeps the old ref. Then check that
 `codex plugin list --marketplace ian-tseng-analyze-project-claims --json` shows
-0.18.4 enabled.
+0.18.5 enabled.
 
 Do not install both copies under the same visible name. Review the exact hook
-before trusting it. The plugin manager owns updates. The hook can request at
-most one continuation, but routing is not guaranteed and live continuation is
-not yet claimed. Explicit `consume` is the portable fallback.
+before trusting it. On Windows with Codex's elevated sandbox, set
+`ANALYZE_PROJECT_CLAIMS_PYTHON` to a Python the sandbox user can run. The plugin manager owns updates. The hook can request at
+most one continuation; live continuation is not yet claimed. Explicit `consume` is the portable fallback.
 
 ### Claude Code
 
@@ -109,8 +109,8 @@ safe claim, scientific and publication boundary, next action, and unresolved
 uncertainty. The skill never silently turns `unknown`, `failed`, or
 `not_tested` into a pass. See the
 [lifecycle receipt guide](docs/LIFECYCLE_RECEIPT_GUIDE.md).
-Each next action goes to the matching installed skill, such as debugging or
-code review, or is named for you when it needs approval
+Each next action goes to the matching installed skill, or is named for you
+when it needs approval
 ([skill routing](skills/analyze-project-claims/references/skill-routing.md)).
 
 ## Example

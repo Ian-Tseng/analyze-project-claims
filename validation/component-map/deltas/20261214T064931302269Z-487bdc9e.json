@@ -1,0 +1,82 @@
+{
+  "accepted_map_id": "component-map-f37814a24793",
+  "action": "drift_detected",
+  "candidate_map_id": "component-map-d815f9cce1b5",
+  "changes": {
+    "added_components": [],
+    "added_elements": [],
+    "changed_components": [],
+    "changed_elements": [],
+    "contract_changes": [],
+    "removed_components": [],
+    "removed_elements": [],
+    "source_changes": [
+      {
+        "fields": [
+          "sha256"
+        ],
+        "source": ".codex-plugin/plugin.json"
+      },
+      {
+        "fields": [
+          "sha256"
+        ],
+        "source": "CHANGELOG.md"
+      },
+      {
+        "fields": [
+          "sha256"
+        ],
+        "source": "CITATION.cff"
+      },
+      {
+        "fields": [
+          "sha256"
+        ],
+        "source": "README.md"
+      },
+      {
+        "fields": [
+          "sha256"
+        ],
+        "source": "VERSION"
+      },
+      {
+        "fields": [
+          "sha256"
+        ],
+        "source": "hooks/hooks.json"
+      },
+      {
+        "fields": [
+          "sha256"
+        ],
+        "source": "skills/analyze-project-claims"
+      },
+      {
+        "fields": [
+          "sha256"
+        ],
+        "source": "skills/analyze-project-claims/references/package-manifest.json"
+      },
+      {
+        "fields": [
+          "sha256"
+        ],
+        "source": "skills/analyze-project-claims/references/package-version.json"
+      },
+      {
+        "fields": [
+          "sha256"
+        ],
+        "source": "tests/test_plugin_bundle.py"
+      }
+    ]
+  },
+  "integrity": {
+    "canonical_payload_sha256": "dc1e2f504cb009ed2d7fb060ad108e9ede8e75ebf31a72a6cbd57269c6370b4a"
+  },
+  "recorded_at_utc": "2026-12-14T06:49:31.302269Z",
+  "scan_id": "20261214T064931302269Z-487bdc9e",
+  "schema_version": "1.0"
+}
