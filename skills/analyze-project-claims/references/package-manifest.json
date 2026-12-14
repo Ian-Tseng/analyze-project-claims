@@ -170,7 +170,7 @@
     },
     {
       "path": "references/package-version.json",
-      "sha256": "9a2d3cc7e5a550d7384a0675d83e381d10cf4483aafba2a64fb371d0c6b6f0b2"
+      "sha256": "1d8f193d779e1ee49ccc980147f9517039ad24114983a15028e38ea4cadd364b"
     },
     {
       "path": "references/problem-report-policy.schema.json",

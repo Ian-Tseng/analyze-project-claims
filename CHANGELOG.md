@@ -4,6 +4,23 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.18.5] - 2026-12-14
+
+- Make the Windows Codex `Stop` hook start Python under Codex's elevated
+  sandbox. Codex runs plugin hooks as the sandbox user (`CodexSandboxOffline`),
+  whose per-user `py` launcher registry is empty, so `py -3` printed "No
+  Installed Pythons Found!" and every session still ended with "hook: Stop
+  Failed" (observed with Codex CLI 0.177.4 and v0.18.4). `commandWindows` now
+  runs `%ANALYZE_PROJECT_CLAIMS_PYTHON%` when that variable is set and `py -3`
+  otherwise. Codex passes the user's environment to the hook, so setting the
+  variable once to an interpreter the sandbox user can run (for example a
+  per-user Anaconda `python.exe`) fixes it. The POSIX `command` and the hook
+  logic are unchanged. The hook hash changes, so Codex asks for the hook to be
+  trusted again.
+- `tests/test_plugin_bundle.py` also runs the receipt lifecycle in both Codex
+  launch forms with the override set and `py` removed from `PATH`; those runs
+  fail on the v0.18.4 command.
+
 ## [0.18.4] - 2026-12-13
 
 - Fix the Windows Codex `Stop` hook again. Codex CLI 0.175 runs plugin
