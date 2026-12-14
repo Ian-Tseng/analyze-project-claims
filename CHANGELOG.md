@@ -4,6 +4,22 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.18.4] - 2026-12-13
+
+- Fix the Windows Codex `Stop` hook again. Codex CLI 0.175 runs plugin
+  `commandWindows` hooks inside PowerShell (`[Console]::In.ReadLine() |
+  <command>` under `-Command`), not through `cmd.exe` argv quoting as v0.18.3
+  assumed. PowerShell could not parse the v0.18.3 command, so every session
+  still ended with "hook: Stop Failed". The command is now
+  `cmd --% /d /c py -3 "%PLUGIN_ROOT%\...\skill_quality_loop.py" ...`, which
+  parses in PowerShell (stop-parsing token) and in `cmd.exe /C "<command>"`.
+  The POSIX `command` and the hook logic are unchanged. The plugin hook hash
+  changes, so Codex asks for the hook to be trusted again.
+- `tests/test_plugin_bundle.py` runs the full receipt lifecycle through both
+  launch forms Codex uses on Windows, the PowerShell environment-executor
+  wrapper and `cmd.exe /C "<command>"`, in directories whose names contain
+  shell metacharacters. The PowerShell case fails on the v0.18.3 command.
+
 ## [0.18.3] - 2026-12-13
 
 - Fix the Windows Codex `Stop` hook. Codex runs `commandWindows` as

@@ -110,11 +110,13 @@ tree plus `hooks/hooks.json`. There is no duplicated skill copy. Add the
 repository marketplace and install the plugin using the current Codex plugin
 workflow, then review the exact hook in `/hooks` before trusting it.
 
-On Windows, Codex runs `commandWindows` as `cmd.exe /C <command>`, passing the
-command as one argument. The command therefore contains no double quotes and
-its Python `-c` body no spaces; plugin paths come only from `PLUGIN_ROOT` and
-`PLUGIN_DATA`, so spaces and shell metacharacters in them stay data. It is not
-PowerShell syntax.
+On Windows, Codex CLI 0.175 runs plugin `commandWindows` hooks inside
+PowerShell (`[Console]::In.ReadLine() | <command>` under `-Command`); its older
+local runner uses `cmd.exe /C "<command>"`. The command must parse in both.
+It starts with `cmd --% /d /c`: PowerShell's stop-parsing token `--%` passes
+the rest verbatim and expands only `%PLUGIN_ROOT%` and `%PLUGIN_DATA%`, and
+`cmd.exe` ignores the token. Without `/s`, `cmd.exe` keeps the quotes around
+the two paths, so spaces and shell metacharacters in them stay data.
 
 The adapter:
 

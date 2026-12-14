@@ -34,20 +34,19 @@ class CodexPluginBundleTests(unittest.TestCase):
         self.assertIn("PLUGIN_DATA", handler["command"])
         self.assertIn("PLUGIN_ROOT", handler["commandWindows"])
         self.assertIn("PLUGIN_DATA", handler["commandWindows"])
-        # Codex passes commandWindows to cmd.exe /C as one argv element. Standard
-        # argv quoting escapes embedded double quotes as \", which cmd.exe does
-        # not understand, so the handler must carry no double quotes and its
-        # Python body no whitespace.
-        self.assertNotIn('"', handler["commandWindows"])
-        launcher, separator, body = handler["commandWindows"].partition(" -c ")
-        self.assertEqual((launcher, separator), ("py -3", " -c "))
-        self.assertEqual(body.split(), [body])
+        # Codex 0.175 runs plugin hooks on Windows inside PowerShell -Command;
+        # its local runner uses cmd.exe /C "<command>". PowerShell's
+        # stop-parsing token hands the rest to cmd.exe verbatim, and without
+        # /s cmd.exe keeps the quotes around both paths.
+        self.assertTrue(handler["commandWindows"].startswith("cmd --% /d /c py -3 "))
+        self.assertNotIn("/s", handler["commandWindows"].lower().split())
+        self.assertNotIn("$env:", handler["commandWindows"])
         serialized = json.dumps(handler).lower()
         self.assertNotIn("transcript", serialized)
         self.assertNotIn("http", serialized)
 
     @unittest.skipUnless(os.name == "nt", "Windows hook shell regression")
-    def test_windows_stop_hook_runs_real_receipt_lifecycle_through_cmd(self) -> None:
+    def test_windows_stop_hook_runs_real_receipt_lifecycle_through_codex_shells(self) -> None:
         scripts = ROOT / "skills" / "analyze-project-claims" / "scripts"
         sys.path.insert(0, str(scripts))
         try:
@@ -76,12 +75,22 @@ class CodexPluginBundleTests(unittest.TestCase):
             target_scripts = plugin_root / "skills" / "analyze-project-claims" / "scripts"
             shutil.copytree(scripts, target_scripts, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
             comspec = os.environ.get("COMSPEC", "cmd.exe")
-            # "codex-argv" runs the handler the way Codex does: cmd.exe /C with the
-            # command as one argv element, so subprocess applies standard argv
-            # quoting to it. "cmd-raw" appends the command to a raw command line.
-            for shell, prefix in (
-                ("codex-argv", [comspec, "/d", "/c"]),
-                ("cmd-raw", [comspec, "/d", "/c"]),
+            command = handler["commandWindows"]
+            # The two launch forms of Codex 0.175 on Windows:
+            # "codex-powershell" is the environment executor that runs plugin
+            # hooks (hook_environment_executor.rs): PowerShell -Command with
+            # the event piped from [Console]::In.ReadLine(). "codex-cmd" is the
+            # local command runner: cmd.exe /C "<command>" as a raw argument.
+            powershell_script = (
+                "$global:LASTEXITCODE = 0\n"
+                f"[Console]::In.ReadLine() | {command}\n"
+                "if ($?) { exit 0 }\n"
+                "if ($LASTEXITCODE) { exit $LASTEXITCODE }\n"
+                "exit 1"
+            )
+            for shell, launch in (
+                ("codex-powershell", ["powershell.exe", "-NoProfile", "-Command", powershell_script]),
+                ("codex-cmd", f'"{comspec}" /C "{command}"'),
             ):
                 with self.subTest(shell=shell):
                     data = Path(temporary) / (shell + " data" + special)
@@ -89,9 +98,8 @@ class CodexPluginBundleTests(unittest.TestCase):
 
                     def invoke(payload: dict) -> dict:
                         result = subprocess.run(
-                            (subprocess.list2cmdline(prefix) + " " + handler["commandWindows"])
-                            if shell == "cmd-raw" else [*prefix, handler["commandWindows"]],
-                            input=json.dumps(payload), text=True, encoding="utf-8",
+                            launch,
+                            input=json.dumps(payload) + "\n", text=True, encoding="utf-8",
                             capture_output=True, env=environment, cwd=temporary,
                             timeout=15, creationflags=subprocess.CREATE_NO_WINDOW,
                         )
