@@ -1,5 +1,5 @@
 {
-  "accepted_at_utc": "2026-12-14T05:01:07.304543Z",
+  "accepted_at_utc": "2026-12-14T14:59:03.159768Z",
   "authority": [
     ".agents/plugins/marketplace.json",
     ".codex-plugin/plugin.json",
@@ -2460,16 +2460,16 @@
       ]
     }
   ],
-  "created_at_utc": "2026-12-13T07:57:27.508873Z",
+  "created_at_utc": "2026-12-14T06:49:31.302269Z",
   "integrity": {
-    "canonical_payload_sha256": "c6fadb5d3c749884ec65df2e0410298965901bb079df87c2c95f7ee344c2ca22"
+    "canonical_payload_sha256": "1eacd479621ea146a467b26a4ce9f17de5878f94504fe28fccd719b807a222c0"
   },
-  "map_id": "component-map-f37814a24793",
+  "map_id": "component-map-d815f9cce1b5",
   "map_state": "accepted",
   "mapper_version": "1.3.0",
   "objective": "Map claim-gate building, freezing and evaluation while preserving existing coverage and human acceptance boundaries.",
-  "origin_scan_id": "20261213T075727508873Z-64955f22",
-  "previous_map_id": "component-map-93a64339ad3d",
+  "origin_scan_id": "20261214T064931302269Z-487bdc9e",
+  "previous_map_id": "component-map-f37814a24793",
   "schema_version": "1.0",
   "scope": [
     ".agents/plugins/marketplace.json",
@@ -2643,7 +2643,7 @@
     {
       "exists": true,
       "kind": "file",
-      "sha256": "7bd8928b3955b3d14d1f0b36624638503db1ef370d62f6d4a4e462132305c6c6",
+      "sha256": "a85c04147cd705e7d961ea395139074d362947ff2bf6c19b6c5db83965931b6b",
       "source": ".codex-plugin/plugin.json"
     },
     {
@@ -2691,13 +2691,13 @@
     {
       "exists": true,
       "kind": "file",
-      "sha256": "b0c9d38dd6a0374f619e6a50b273fd1e4c8711e5fa9caea4a3b5bb3ce7224eb3",
+      "sha256": "e6f7cc512fe950f79cd022e07f2256e9f3b5da4c54680ac41baac69130508e66",
       "source": "CHANGELOG.md"
     },
     {
       "exists": true,
       "kind": "file",
-      "sha256": "ac490a4bf095aadd4c091254f7079cc0bee89ea1bb6f754a89b46e87d087f2d6",
+      "sha256": "814fce291f204b6d19a80f753fd2c09b32cb23e3bc2115502c744240b30113f0",
       "source": "CITATION.cff"
     },
     {
@@ -2721,7 +2721,7 @@
     {
       "exists": true,
       "kind": "file",
-      "sha256": "ad540296033e1cfcb5aa32f863f2b32047dc1033ffe0025e58087a9e7333cf90",
+      "sha256": "e9f8abec093db57890558e8c358e835e8ec4116f5023b763cc3f6023ddfc71a7",
       "source": "README.md"
     },
     {
@@ -2733,7 +2733,7 @@
     {
       "exists": true,
       "kind": "file",
-      "sha256": "82be2b9a7a44f99428feb6d2ba4ceca61ec3ed3e521b3815365fc4ab06f4be69",
+      "sha256": "e3c122270d6e92cef71ca9884b7f0483dc584de61b4155d040a97a97d7a6cdc3",
       "source": "VERSION"
     },
     {
@@ -3219,7 +3219,7 @@
     {
       "exists": true,
       "kind": "file",
-      "sha256": "4a3ad6001b53d111b47ab304d57da950404627668ed264bfd4a1812eea468b10",
+      "sha256": "7db5b149512bbdd1414ef9e798ce1a5128e91446be574dc042607d6d38f775e9",
       "source": "hooks/hooks.json"
     },
     {
@@ -3261,7 +3261,7 @@
     {
       "exists": true,
       "kind": "directory",
-      "sha256": "b75c328cbe2e84e0a1abe143a361cd77464429650d925adc7266db4d126c2205",
+      "sha256": "a59c4c05e35c6b0a53465b0a7d7c135c24f438dff5e682ec3a5620923b69b9f9",
       "source": "skills/analyze-project-claims"
     },
     {
@@ -3447,13 +3447,13 @@
     {
       "exists": true,
       "kind": "file",
-      "sha256": "525fdc368f9fb0cb5061ea2a9d74c5a21da578344e931ab7b1c002d5342ae2e9",
+      "sha256": "eecc2ec734519b3a0d4a2ff6655d019bdfd4fa6040b6ca901f44e230f6fafb9e",
       "source": "skills/analyze-project-claims/references/package-manifest.json"
     },
     {
       "exists": true,
       "kind": "file",
-      "sha256": "9a2d3cc7e5a550d7384a0675d83e381d10cf4483aafba2a64fb371d0c6b6f0b2",
+      "sha256": "1d8f193d779e1ee49ccc980147f9517039ad24114983a15028e38ea4cadd364b",
       "source": "skills/analyze-project-claims/references/package-version.json"
     },
     {
@@ -3987,7 +3987,7 @@
     {
       "exists": true,
       "kind": "file",
-      "sha256": "3bdbb85f657fb2586a6252bfbff0b44958177607356010efad5ab5eaedd40f65",
+      "sha256": "1b891d02665a4d4700bd5b043918771f3614ce4ba5d2653bfc1717702353e185",
       "source": "tests/test_plugin_bundle.py"
     },
     {
