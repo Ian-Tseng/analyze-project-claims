@@ -6,7 +6,7 @@
   "files": [
     {
       "path": "SKILL.md",
-      "sha256": "09db09661cef9d8593153833f941b97c2b3f73dae92e55ccb05d99459829903c"
+      "sha256": "e9aab82e04dd0f41265bfa010baa94f4b707700aeced7bf4867c458a2bce8d1b"
     },
     {
       "path": "agents/openai.yaml",
@@ -119,6 +119,10 @@
     {
       "path": "references/evidence-nomination/v1/selection.schema.json",
       "sha256": "18ba1f69b27bf87ddf6da44ccb495cddf2088f93f84d574a738fc308491b1425"
+    },
+    {
+      "path": "references/experiment-protocol.md",
+      "sha256": "7422ff648f412e12facdb337dbf74288a777975b1d0e7109f8243f4aa3b38ebe"
     },
     {
       "path": "references/installation-analytics-event.schema.json",

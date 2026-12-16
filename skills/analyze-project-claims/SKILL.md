@@ -211,7 +211,7 @@ or v2 scan record, freeze the gate digest, and evaluate declared evidence under
 the project root. Execution-prerequisite gates block dependent gates; a failed
 required check outweighs missing evidence. Revisions after freezing need a
 recorded reason. Gate outcomes are reviewable status suggestions, not acceptance
-or independent replication; record accepted changes in the existing project record.
+or independent replication; record accepted changes in the existing project record. For comparisons of variants or tuning loops, also read [experiment protocol](references/experiment-protocol.md).
 
 ## Apply specialized research rules
 

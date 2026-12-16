@@ -4,6 +4,13 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Add `references/experiment-protocol.md`, linked from "Build gates from
+  claims": fix the design and an unchanged baseline before running, repeat
+  runs and report gaps inside the noise as inconclusive, judge with fixed
+  checks first, explain a measured number before trusting it, and run tuning
+  loops as one change per measurement with a `decision.tsv` log. Adapted from
+  pstack (MIT, cursor/plugins commit `65f7ce6`).
+
 ## [0.18.5] - 2026-12-14
 
 - Make the Windows Codex `Stop` hook start Python under Codex's elevated
