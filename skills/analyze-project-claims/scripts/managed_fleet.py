@@ -22,7 +22,7 @@ SCRIPT_DIRECTORY = Path(__file__).resolve().parent
 if str(SCRIPT_DIRECTORY) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIRECTORY))
 
-from _internal.safe_process import ExecutableResolutionError, resolve_executable
+from _internal.safe_process import ExecutableResolutionError, resolve_executable, run_hidden
 
 
 PROTOCOL = "ian-tseng-managed-skill-repair/v1"
@@ -323,7 +323,7 @@ def _gh_json(endpoint: str) -> tuple[object | None, str | None]:
         executable = resolve_executable("gh")
     except ExecutableResolutionError as exc:
         raise FleetError("GITHUB_CLI_UNAVAILABLE", str(exc), retryable=True) from exc
-    result = subprocess.run(
+    result = run_hidden(
         [executable, "api", endpoint],
         stdin=subprocess.DEVNULL,
         stdout=subprocess.PIPE,

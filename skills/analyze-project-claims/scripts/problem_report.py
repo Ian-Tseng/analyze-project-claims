@@ -27,6 +27,15 @@ from pathlib import Path
 from typing import Callable, Mapping, Sequence
 from urllib import error, parse, request
 
+# Also loaded by file path (reporting/analytics services, maintainer intake),
+# so make the bundled _internal package importable without the caller's help.
+SCRIPT_DIRECTORY = Path(__file__).resolve().parent
+if str(SCRIPT_DIRECTORY) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIRECTORY))
+
+from _internal.safe_http import open_without_redirects
+from _internal.safe_process import ExecutableResolutionError, resolve_executable, run_hidden
+
 
 SCHEMA_VERSION = 1
 POLICY_SCHEMA_VERSION = 1
@@ -325,15 +334,19 @@ def _platform_name() -> str:
 
 def _gh_version(command: Sequence[str] = ("gh",)) -> str | None:
     try:
-        result = subprocess.run(
-            [*command, "--version"],
+        executable = resolve_executable(command[0])
+    except (ExecutableResolutionError, IndexError):
+        return None
+    try:
+        result = run_hidden(
+            [executable, *command[1:], "--version"],
             stdin=subprocess.DEVNULL,
             stdout=subprocess.PIPE,
             stderr=subprocess.DEVNULL,
             check=False,
             timeout=5,
         )
-    except (FileNotFoundError, subprocess.TimeoutExpired):
+    except (OSError, subprocess.TimeoutExpired):
         return None
     match = re.search(rb"\bgh version (\d+\.\d+\.\d+)\b", result.stdout[:1024])
     return match.group(1).decode("ascii") if match and result.returncode == 0 else None
@@ -486,9 +499,15 @@ def _bounded(data: bytes, limit: int) -> str:
 
 class CommandRunner:
     def run(self, arguments: Sequence[str], *, timeout: float) -> NativeResult:
+        arguments = list(arguments)
         try:
-            result = subprocess.run(
-                list(arguments),
+            # Never let Windows find gh.exe in the audited project's directory.
+            arguments[0] = resolve_executable(arguments[0])
+        except (ExecutableResolutionError, IndexError) as exc:
+            raise ReportError("GITHUB_CLI_UNAVAILABLE", "GitHub CLI is unavailable on the trusted PATH.") from exc
+        try:
+            result = run_hidden(
+                arguments,
                 stdin=subprocess.DEVNULL,
                 stdout=subprocess.PIPE,
                 stderr=subprocess.PIPE,
@@ -609,7 +628,7 @@ class ApiTransport:
     ) -> None:
         self.endpoint = validate_endpoint(endpoint)
         self.token = token if token is not None else os.environ.get(API_TOKEN_ENV)
-        self.opener = opener or request.urlopen
+        self.opener = opener or open_without_redirects
 
     def _request(self, method: str, url: str, payload: object | None = None) -> dict[str, object]:
         if not self.token or len(self.token) < 20 or len(self.token) > 512 or re.search(r"\s", self.token):
@@ -994,4 +1013,7 @@ def main(argv: Sequence[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
+    from _internal.safe_process import use_utf8_stdio
+
+    use_utf8_stdio()
     raise SystemExit(main())

@@ -19,7 +19,7 @@ result = coordinator.run(max_ticks=100)
 Or explicitly load a trusted Python provider already on the Python import path:
 
 ```text
-python native_agent_coordinator.py --state STATE --adapter YOUR_MODULE:create_host --max-ticks 100
+<python-3> <skill-root>/scripts/native_agent_coordinator.py --state STATE --adapter YOUR_MODULE:create_host --max-ticks 100
 ```
 
 `create_host(controller)` returns the provider described below. No provider is loaded implicitly, downloaded, or included for the current Codex collaboration API. This command executes the explicitly selected Python module with the caller's permissions.

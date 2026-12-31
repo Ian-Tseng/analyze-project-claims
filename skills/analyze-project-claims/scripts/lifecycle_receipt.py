@@ -400,4 +400,15 @@ def main(argv: Sequence[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
+    try:
+        from _internal.safe_process import use_utf8_stdio
+    except ImportError:  # copied alone, or run with -I / -P: stay stdlib-only
+        def use_utf8_stdio() -> None:
+            for stream in (sys.stdout, sys.stderr):
+                try:
+                    stream.reconfigure(encoding="utf-8", errors="backslashreplace")
+                except (AttributeError, OSError, ValueError):
+                    pass
+
+    use_utf8_stdio()
     raise SystemExit(main())

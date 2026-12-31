@@ -414,7 +414,7 @@ acceptance, merge, release, issue closure, or installed update.
 
 When the owner explicitly asks to onboard, diagnose, canary, disable, or plan
 rollback for an `Ian-Tseng` producer repository, read the packaged managed
-policy schema and `docs/MANAGED_FLEET_QUICKSTART.md`, then use
+policy schema and the [fleet quickstart](https://github.com/Ian-Tseng/analyze-project-claims/blob/main/docs/MANAGED_FLEET_QUICKSTART.md), then use
 `scripts/managed_fleet.py`. `init` previews exactly a policy and a thin
 full-SHA-pinned caller; mutation requires `--apply`. `validate` and
 `doctor --local` establish only `LOCAL_READY`. `doctor --repo` reads hosted
@@ -457,8 +457,8 @@ closed contract.
 
 Installation analytics are optional owner infrastructure, never a default
 side effect. Do not create identity or send events on install, invocation,
-update, or problem reporting. Explicit opt-in, endpoint configuration, and a
-later check-in are separate actions.
+update, or problem reporting. `enable` records the opt-in, endpoint and a random installation ID and sends nothing; only a later `check-in` sends.
+`--endpoint` defaults to `ANALYZE_PROJECT_CLAIMS_ANALYTICS_ENDPOINT` when set, so show the user the endpoint that `status` reports.
 Update consent and reporting consent do not authorize analytics.
 
 Route explicit requests to `scripts/installation_analytics.py`. Describe any

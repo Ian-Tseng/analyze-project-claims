@@ -27,7 +27,7 @@ SCRIPT_DIRECTORY = Path(__file__).resolve().parent
 if str(SCRIPT_DIRECTORY) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIRECTORY))
 
-from _internal.safe_process import ExecutableResolutionError, resolve_executable
+from _internal.safe_process import ExecutableResolutionError, resolve_executable, run_hidden
 
 SCHEMA_VERSION = 1
 SKILL_NAME = "analyze-project-claims"
@@ -246,7 +246,7 @@ class NativeClient:
             ) from exc
         with tempfile.TemporaryFile() as stdout_file, tempfile.TemporaryFile() as stderr_file:
             try:
-                completed = subprocess.run(
+                completed = run_hidden(
                     [executable, *self.command[1:], *arguments],
                     stdin=subprocess.DEVNULL,
                     stdout=stdout_file,
@@ -1157,4 +1157,7 @@ def main(argv: Sequence[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
+    from _internal.safe_process import use_utf8_stdio
+
+    use_utf8_stdio()
     raise SystemExit(main())

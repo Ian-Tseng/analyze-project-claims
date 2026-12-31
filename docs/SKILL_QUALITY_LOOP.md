@@ -233,8 +233,11 @@ overwritten, unpinned, or changed automatically.
 
 Another quality-loop command held the local state lock for longer than the
 60-second wait limit. No state was read or changed. Retry after the other
-command finishes. On Windows the lock is polled until this limit instead of
-relying on the runtime's ten-second blocking retry.
+command finishes. On Windows and POSIX the lock is polled until this limit
+instead of blocking (Windows would otherwise give up after the runtime's
+ten-second retry, and POSIX would wait forever). The `Stop` hook waits only
+2 seconds, so it fits its 5-second budget; when the store is busy it records
+nothing, prints nothing and lets the session stop.
 
 ### `PUBLIC_ISSUE_APPROVAL_REQUIRED`
 

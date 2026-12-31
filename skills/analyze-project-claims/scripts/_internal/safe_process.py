@@ -1,9 +1,36 @@
-"""Resolve external executables without consulting the current project directory."""
+"""Start external programs safely: trusted PATH lookup, no console window, UTF-8 output."""
 
 from __future__ import annotations
 
 import os
+import subprocess
+import sys
 from pathlib import Path
+from typing import Any
+
+# Windows: a console program started from a console-less parent (pythonw, a
+# hidden-window host) would otherwise open its own window. 0 elsewhere.
+NO_WINDOW_FLAGS = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+
+
+def run_hidden(arguments: Any, **kwargs: Any) -> subprocess.CompletedProcess:
+    """subprocess.run that never opens a console window on Windows."""
+
+    kwargs.setdefault("creationflags", NO_WINDOW_FLAGS)
+    return subprocess.run(arguments, **kwargs)
+
+
+def use_utf8_stdio() -> None:
+    """Print JSON with non-ASCII text without failing on a legacy code page (e.g. cp950)."""
+
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure is None:
+            continue
+        try:
+            reconfigure(encoding="utf-8", errors="backslashreplace")
+        except (OSError, ValueError):
+            pass
 
 
 class ExecutableResolutionError(RuntimeError):

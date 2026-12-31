@@ -14,7 +14,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Callable, Mapping, Sequence
 
-from ..safe_process import ExecutableResolutionError, resolve_executable
+from ..safe_process import ExecutableResolutionError, resolve_executable, run_hidden
 from . import contract
 from .store import RECOMMENDATIONS
 
@@ -361,7 +361,7 @@ def submit_contribution(
     approved: bool,
     allow_public_issue: bool,
     gh_command: Sequence[str] = ("gh",),
-    runner: Callable[..., subprocess.CompletedProcess[str]] = subprocess.run,
+    runner: Callable[..., subprocess.CompletedProcess[str]] = run_hidden,
 ) -> dict[str, Any]:
     draft_path = Path(draft_path)
     draft = _read_draft(draft_path)
@@ -386,7 +386,7 @@ def submit_contribution(
     command = list(gh_command)
     if not command:
         raise ContributionError("CONTRIBUTION_DESTINATION_UNVERIFIED", "GitHub CLI command is empty.")
-    if runner is subprocess.run:
+    if runner is run_hidden:
         try:
             command[0] = resolve_executable(command[0])
         except ExecutableResolutionError as exc:

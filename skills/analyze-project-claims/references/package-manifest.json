@@ -6,7 +6,7 @@
   "files": [
     {
       "path": "SKILL.md",
-      "sha256": "09db09661cef9d8593153833f941b97c2b3f73dae92e55ccb05d99459829903c"
+      "sha256": "9f91a1d5b3d78b7c6491dd487679ecd426ff582358f104bc5bad1b4d1fe385b9"
     },
     {
       "path": "agents/openai.yaml",
@@ -54,7 +54,7 @@
     },
     {
       "path": "references/claim-gates.md",
-      "sha256": "3ecf06d6dd059521262ba2a658f5eb71816297d47545abc68c3b939b09bae65d"
+      "sha256": "2260721994ed060335a3620fc936cf760e479f21367a0c92f311d52009682353"
     },
     {
       "path": "references/claim-gates.schema.json",
@@ -162,7 +162,7 @@
     },
     {
       "path": "references/native-agent-coordinator.md",
-      "sha256": "3de9e748a4aae57a79cc3b4bf20803e501aacfaf48a9a711ddc1a2014789d2ad"
+      "sha256": "ebac96d661dd37ff784e555183161dae8cf44be0698370d4f49c656418b97506"
     },
     {
       "path": "references/objective-labels.md",
@@ -170,7 +170,7 @@
     },
     {
       "path": "references/package-version.json",
-      "sha256": "1d8f193d779e1ee49ccc980147f9517039ad24114983a15028e38ea4cadd364b"
+      "sha256": "4c05c0c53e6f843009eecb8eb154a77df52f20f718f6261ba7c6419e8895ce06"
     },
     {
       "path": "references/problem-report-policy.schema.json",
@@ -293,8 +293,12 @@
       "sha256": "a1f1d5b6a39287a628c72667eec0504defcd46f44731d4533ff0bf1751d12faa"
     },
     {
+      "path": "scripts/_internal/safe_http.py",
+      "sha256": "ab7925debf723cb11f37be4234bb6139bfa6d927bd130e82989cdd2fe62b1d43"
+    },
+    {
       "path": "scripts/_internal/safe_process.py",
-      "sha256": "a2042ec7d6c52523ffe6f053c15660632697454c366bf0d709f4b00eb92a0a13"
+      "sha256": "becbbfa4487552edc885c8f438fef66495630536f5e1dec5b157e97b24091a0c"
     },
     {
       "path": "scripts/_internal/skill_quality/__init__.py",
@@ -310,11 +314,11 @@
     },
     {
       "path": "scripts/_internal/skill_quality/contribution.py",
-      "sha256": "43f9a304e6657b601e571d0ae996b62774761ad2655528590c8fd0460cf381eb"
+      "sha256": "2f89d946aa74ce5f8dc09dd51cd2b187a4d5352b65e038a725bb9673a24c83fb"
     },
     {
       "path": "scripts/_internal/skill_quality/store.py",
-      "sha256": "a6d182a461f59d3f4321c20de99b490af8607d98119dc93f39c2cb701fc74242"
+      "sha256": "ce641628925bc15e17c2d5896019d6beab55ef01e151629f17407f0439e394e2"
     },
     {
       "path": "scripts/agent_cleanup.py",
@@ -326,7 +330,7 @@
     },
     {
       "path": "scripts/claim_gates.py",
-      "sha256": "4a4d0172a4fe3f9b26e47369372f84fb7e2329859308581a00948dd420bdefac"
+      "sha256": "9f076ca842cab122d0d2f96f839643b307a226b127ab30cf2c4df03fb2ca3bd1"
     },
     {
       "path": "scripts/evidence_nomination.py",
@@ -334,19 +338,19 @@
     },
     {
       "path": "scripts/installation_analytics.py",
-      "sha256": "62c4ffad8440fcc4d8a876313d487fca9cdfb25f4ec37e69695830190e4cebe6"
+      "sha256": "264a4923fdf2cf12931a1664788ea09bd4e218b500887935ff0b4ed17f0665ad"
     },
     {
       "path": "scripts/lifecycle_receipt.py",
-      "sha256": "9d5c38103b98c74bb30a8d86a6e84294ce2c943eb33663679b950420168e6585"
+      "sha256": "296172fa7566641b8d7839683121d694666f3e8dd1bd43b34e8d6d5e8c83bd2b"
     },
     {
       "path": "scripts/long_running_controller.py",
-      "sha256": "bd9c702d9138f71a1fc59e3e4b9311299d973df49c9a72a757be1b0c8f062b0f"
+      "sha256": "8301d69852a7ccc7696fc3f619dc0f4221beec5f575bf0bae66d3637febb7374"
     },
     {
       "path": "scripts/managed_fleet.py",
-      "sha256": "4ecc65dc2feec04b34695e69020427a23366ea9c2d97fa0229bfa0af553b96e0"
+      "sha256": "4322222d929b6554ee4c16e7df34083ff98f872f19c3f64fd10679147b267f99"
     },
     {
       "path": "scripts/native_agent_coordinator.py",
@@ -354,7 +358,7 @@
     },
     {
       "path": "scripts/problem_report.py",
-      "sha256": "738005e6d7a10fc6f8112e0b3f02c77e58245e9a1e3bebd319e2320b17b28ceb"
+      "sha256": "c8a22bb86b2048f554fbb7d79f308816b95d4165e68d0d9997ebe716114e78c9"
     },
     {
       "path": "scripts/reconcile_component_map.py",
@@ -362,11 +366,11 @@
     },
     {
       "path": "scripts/record_scan.py",
-      "sha256": "ecdfa716c4e64e072189ca8592b28cbcdc206bdf25b2f688817cd45c8aadfe53"
+      "sha256": "1a9efb8c41209b7b257eda4ceec324e6e48273cfe1461fbf76cf7059d7983da6"
     },
     {
       "path": "scripts/skill_quality_loop.py",
-      "sha256": "cb828417712d848003c64e1b66e7ee29441cb64432db127ec638469c3df89826"
+      "sha256": "fcbf48031371b36d8d56cb21971688030d34b68eb5885d75c6993061867cb5fa"
     },
     {
       "path": "scripts/subagent_mode.py",
@@ -374,7 +378,7 @@
     },
     {
       "path": "scripts/update_policy.py",
-      "sha256": "bb4e3480b506b79cd8804b0b5f5e045b1ab6dcd7df6ee329c13f64ffd002478c"
+      "sha256": "0222710e78b1ae80d30fdd2f02824fe36e2487115569dfab127af6f4ac5878dd"
     }
   ]
 }

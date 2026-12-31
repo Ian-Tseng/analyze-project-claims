@@ -22,6 +22,14 @@ from pathlib import Path
 from typing import Callable, Mapping, Sequence
 from urllib import error, parse, request
 
+# Also loaded by file path (reporting/analytics services, maintainer intake),
+# so make the bundled _internal package importable without the caller's help.
+SCRIPT_DIRECTORY = Path(__file__).resolve().parent
+if str(SCRIPT_DIRECTORY) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIRECTORY))
+
+from _internal.safe_http import open_without_redirects
+
 
 PRODUCT = "analyze-project-claims"
 SCHEMA_VERSION = 1
@@ -285,7 +293,7 @@ class ApiTransport:
         endpoint: str,
         *,
         token: str | None = None,
-        opener: Callable[..., object] = request.urlopen,
+        opener: Callable[..., object] = open_without_redirects,
     ) -> None:
         self.endpoint = validate_endpoint(endpoint)
         self.token = token if token is not None else os.environ.get(TOKEN_ENV)
@@ -596,4 +604,7 @@ def main(argv: Sequence[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
+    from _internal.safe_process import use_utf8_stdio
+
+    use_utf8_stdio()
     raise SystemExit(main())

@@ -78,9 +78,7 @@ class QualityStore:
             if os.name == "nt":
                 self._acquire_windows_lock(handle)
             else:
-                import fcntl
-
-                fcntl.flock(handle.fileno(), fcntl.LOCK_EX)
+                self._acquire_posix_lock(handle)
             try:
                 yield
             finally:
@@ -111,6 +109,26 @@ class QualityStore:
             except OSError as exc:
                 if exc.errno not in _WINDOWS_LOCK_CONTENTION:
                     raise
+                if time.monotonic() >= deadline:
+                    raise contract.QualityError(
+                        "QUALITY_STATE_BUSY",
+                        "Another quality-loop command held the local state lock past the wait limit.",
+                    ) from None
+                time.sleep(delay)
+                delay = min(delay * 2, 0.25)
+
+    def _acquire_posix_lock(self, handle: Any) -> None:
+        # Same explicit deadline as Windows, so a short-budget caller such as
+        # the Stop hook is never blocked past its host timeout.
+        import fcntl
+
+        deadline = time.monotonic() + self.lock_timeout_seconds
+        delay = 0.02
+        while True:
+            try:
+                fcntl.flock(handle.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+                return
+            except BlockingIOError:
                 if time.monotonic() >= deadline:
                     raise contract.QualityError(
                         "QUALITY_STATE_BUSY",
