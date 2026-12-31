@@ -1,5 +1,5 @@
 {
-  "accepted_at_utc": "2026-12-14T14:59:03.159768Z",
+  "accepted_at_utc": "2026-12-31T18:36:14.345910Z",
   "authority": [
     ".agents/plugins/marketplace.json",
     ".codex-plugin/plugin.json",
@@ -2460,16 +2460,16 @@
       ]
     }
   ],
-  "created_at_utc": "2026-12-14T06:49:31.302269Z",
+  "created_at_utc": "2026-12-31T18:35:59.579451Z",
   "integrity": {
-    "canonical_payload_sha256": "1eacd479621ea146a467b26a4ce9f17de5878f94504fe28fccd719b807a222c0"
+    "canonical_payload_sha256": "a356712270e7fc5f61f5d5d687d627f30079a2baa857d7a665de92e9155539d9"
   },
-  "map_id": "component-map-d815f9cce1b5",
+  "map_id": "component-map-9dcfe3bf074a",
   "map_state": "accepted",
   "mapper_version": "1.3.0",
   "objective": "Map claim-gate building, freezing and evaluation while preserving existing coverage and human acceptance boundaries.",
-  "origin_scan_id": "20261214T064931302269Z-487bdc9e",
-  "previous_map_id": "component-map-f37814a24793",
+  "origin_scan_id": "20261231T183559579451Z-e1c634ae",
+  "previous_map_id": "component-map-d815f9cce1b5",
   "schema_version": "1.0",
   "scope": [
     ".agents/plugins/marketplace.json",
@@ -2632,7 +2632,7 @@
     "validation/README.md"
   ],
   "skill_name": "analyze-project-claims",
-  "skill_sha256": "09db09661cef9d8593153833f941b97c2b3f73dae92e55ccb05d99459829903c",
+  "skill_sha256": "9f91a1d5b3d78b7c6491dd487679ecd426ff582358f104bc5bad1b4d1fe385b9",
   "source_snapshot": [
     {
       "exists": true,
@@ -2643,7 +2643,7 @@
     {
       "exists": true,
       "kind": "file",
-      "sha256": "a85c04147cd705e7d961ea395139074d362947ff2bf6c19b6c5db83965931b6b",
+      "sha256": "07a76990abebd42512463908e94734401be251521c0d11e34a803a9e401419f8",
       "source": ".codex-plugin/plugin.json"
     },
     {
@@ -2691,13 +2691,13 @@
     {
       "exists": true,
       "kind": "file",
-      "sha256": "e6f7cc512fe950f79cd022e07f2256e9f3b5da4c54680ac41baac69130508e66",
+      "sha256": "4e5733a90ffe55934808fd3719f34889e0ce0b491c92d6c201d6a51b52ce35f5",
       "source": "CHANGELOG.md"
     },
     {
       "exists": true,
       "kind": "file",
-      "sha256": "814fce291f204b6d19a80f753fd2c09b32cb23e3bc2115502c744240b30113f0",
+      "sha256": "5d6e49a90affc19e5e4011bd82674fa85bbec83e7e2ee548419101a00746e6eb",
       "source": "CITATION.cff"
     },
     {
@@ -2733,7 +2733,7 @@
     {
       "exists": true,
       "kind": "file",
-      "sha256": "e3c122270d6e92cef71ca9884b7f0483dc584de61b4155d040a97a97d7a6cdc3",
+      "sha256": "b75303572e20c4b39fdf3df111cdaafbfe7c449e4b69402603aef724a4972150",
       "source": "VERSION"
     },
     {
@@ -2865,7 +2865,7 @@
     {
       "exists": true,
       "kind": "file",
-      "sha256": "aa4ec0570f1b35bb1ac6ed9a37e851b539c12ab39e05f3c97c7627db1ae9729f",
+      "sha256": "40a3ea073fd6622f6c61529da2615da5391cbf1593526e87787f0a9865170ea1",
       "source": "docs/SKILL_QUALITY_LOOP.md"
     },
     {
@@ -3261,13 +3261,13 @@
     {
       "exists": true,
       "kind": "directory",
-      "sha256": "a59c4c05e35c6b0a53465b0a7d7c135c24f438dff5e682ec3a5620923b69b9f9",
+      "sha256": "000b16d9b341c25dc46c6e2b5755e038d7f7ba49a84de7883a62275c056a19a5",
       "source": "skills/analyze-project-claims"
     },
     {
       "exists": true,
       "kind": "file",
-      "sha256": "09db09661cef9d8593153833f941b97c2b3f73dae92e55ccb05d99459829903c",
+      "sha256": "9f91a1d5b3d78b7c6491dd487679ecd426ff582358f104bc5bad1b4d1fe385b9",
       "source": "skills/analyze-project-claims/SKILL.md"
     },
     {
@@ -3303,7 +3303,7 @@
     {
       "exists": true,
       "kind": "file",
-      "sha256": "3ecf06d6dd059521262ba2a658f5eb71816297d47545abc68c3b939b09bae65d",
+      "sha256": "2260721994ed060335a3620fc936cf760e479f21367a0c92f311d52009682353",
       "source": "skills/analyze-project-claims/references/claim-gates.md"
     },
     {
@@ -3435,7 +3435,7 @@
     {
       "exists": true,
       "kind": "file",
-      "sha256": "3de9e748a4aae57a79cc3b4bf20803e501aacfaf48a9a711ddc1a2014789d2ad",
+      "sha256": "ebac96d661dd37ff784e555183161dae8cf44be0698370d4f49c656418b97506",
       "source": "skills/analyze-project-claims/references/native-agent-coordinator.md"
     },
     {
@@ -3447,13 +3447,13 @@
     {
       "exists": true,
       "kind": "file",
-      "sha256": "eecc2ec734519b3a0d4a2ff6655d019bdfd4fa6040b6ca901f44e230f6fafb9e",
+      "sha256": "10f8b03329d7a8a8669edbf61afb339a945975300799883b81d4b488034728b8",
       "source": "skills/analyze-project-claims/references/package-manifest.json"
     },
     {
       "exists": true,
       "kind": "file",
-      "sha256": "1d8f193d779e1ee49ccc980147f9517039ad24114983a15028e38ea4cadd364b",
+      "sha256": "4c05c0c53e6f843009eecb8eb154a77df52f20f718f6261ba7c6419e8895ce06",
       "source": "skills/analyze-project-claims/references/package-version.json"
     },
     {
@@ -3615,13 +3615,13 @@
     {
       "exists": true,
       "kind": "file",
-      "sha256": "a2042ec7d6c52523ffe6f053c15660632697454c366bf0d709f4b00eb92a0a13",
+      "sha256": "becbbfa4487552edc885c8f438fef66495630536f5e1dec5b157e97b24091a0c",
       "source": "skills/analyze-project-claims/scripts/_internal/safe_process.py"
     },
     {
       "exists": true,
       "kind": "directory",
-      "sha256": "2dff180ca84ff00aaa7a9818729fb751c3801fae096283baf7757ff2355b607a",
+      "sha256": "2cd5c51ebef454883badb4e54e5c851ed8919a59a3c7550ae5e242b01af91671",
       "source": "skills/analyze-project-claims/scripts/_internal/skill_quality"
     },
     {
@@ -3639,13 +3639,13 @@
     {
       "exists": true,
       "kind": "file",
-      "sha256": "43f9a304e6657b601e571d0ae996b62774761ad2655528590c8fd0460cf381eb",
+      "sha256": "2f89d946aa74ce5f8dc09dd51cd2b187a4d5352b65e038a725bb9673a24c83fb",
       "source": "skills/analyze-project-claims/scripts/_internal/skill_quality/contribution.py"
     },
     {
       "exists": true,
       "kind": "file",
-      "sha256": "a6d182a461f59d3f4321c20de99b490af8607d98119dc93f39c2cb701fc74242",
+      "sha256": "ce641628925bc15e17c2d5896019d6beab55ef01e151629f17407f0439e394e2",
       "source": "skills/analyze-project-claims/scripts/_internal/skill_quality/store.py"
     },
     {
@@ -3663,7 +3663,7 @@
     {
       "exists": true,
       "kind": "file",
-      "sha256": "4a4d0172a4fe3f9b26e47369372f84fb7e2329859308581a00948dd420bdefac",
+      "sha256": "9f076ca842cab122d0d2f96f839643b307a226b127ab30cf2c4df03fb2ca3bd1",
       "source": "skills/analyze-project-claims/scripts/claim_gates.py"
     },
     {
@@ -3675,25 +3675,25 @@
     {
       "exists": true,
       "kind": "file",
-      "sha256": "62c4ffad8440fcc4d8a876313d487fca9cdfb25f4ec37e69695830190e4cebe6",
+      "sha256": "264a4923fdf2cf12931a1664788ea09bd4e218b500887935ff0b4ed17f0665ad",
       "source": "skills/analyze-project-claims/scripts/installation_analytics.py"
     },
     {
       "exists": true,
       "kind": "file",
-      "sha256": "9d5c38103b98c74bb30a8d86a6e84294ce2c943eb33663679b950420168e6585",
+      "sha256": "296172fa7566641b8d7839683121d694666f3e8dd1bd43b34e8d6d5e8c83bd2b",
       "source": "skills/analyze-project-claims/scripts/lifecycle_receipt.py"
     },
     {
       "exists": true,
       "kind": "file",
-      "sha256": "bd9c702d9138f71a1fc59e3e4b9311299d973df49c9a72a757be1b0c8f062b0f",
+      "sha256": "8301d69852a7ccc7696fc3f619dc0f4221beec5f575bf0bae66d3637febb7374",
       "source": "skills/analyze-project-claims/scripts/long_running_controller.py"
     },
     {
       "exists": true,
       "kind": "file",
-      "sha256": "4ecc65dc2feec04b34695e69020427a23366ea9c2d97fa0229bfa0af553b96e0",
+      "sha256": "4322222d929b6554ee4c16e7df34083ff98f872f19c3f64fd10679147b267f99",
       "source": "skills/analyze-project-claims/scripts/managed_fleet.py"
     },
     {
@@ -3705,7 +3705,7 @@
     {
       "exists": true,
       "kind": "file",
-      "sha256": "738005e6d7a10fc6f8112e0b3f02c77e58245e9a1e3bebd319e2320b17b28ceb",
+      "sha256": "c8a22bb86b2048f554fbb7d79f308816b95d4165e68d0d9997ebe716114e78c9",
       "source": "skills/analyze-project-claims/scripts/problem_report.py"
     },
     {
@@ -3717,13 +3717,13 @@
     {
       "exists": true,
       "kind": "file",
-      "sha256": "ecdfa716c4e64e072189ca8592b28cbcdc206bdf25b2f688817cd45c8aadfe53",
+      "sha256": "1a9efb8c41209b7b257eda4ceec324e6e48273cfe1461fbf76cf7059d7983da6",
       "source": "skills/analyze-project-claims/scripts/record_scan.py"
     },
     {
       "exists": true,
       "kind": "file",
-      "sha256": "cb828417712d848003c64e1b66e7ee29441cb64432db127ec638469c3df89826",
+      "sha256": "fcbf48031371b36d8d56cb21971688030d34b68eb5885d75c6993061867cb5fa",
       "source": "skills/analyze-project-claims/scripts/skill_quality_loop.py"
     },
     {
@@ -3735,7 +3735,7 @@
     {
       "exists": true,
       "kind": "file",
-      "sha256": "bb4e3480b506b79cd8804b0b5f5e045b1ab6dcd7df6ee329c13f64ffd002478c",
+      "sha256": "0222710e78b1ae80d30fdd2f02824fe36e2487115569dfab127af6f4ac5878dd",
       "source": "skills/analyze-project-claims/scripts/update_policy.py"
     },
     {
