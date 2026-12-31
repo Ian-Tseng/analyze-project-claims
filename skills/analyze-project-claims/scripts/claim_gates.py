@@ -99,8 +99,15 @@ def _load_json(path: Path, what: str) -> Any:
     if size > MAX_JSON_BYTES:
         raise GateError(f"{what} {path} exceeds {MAX_JSON_BYTES} bytes")
     try:
-        return json.loads(path.read_text(encoding="utf-8-sig"))
-    except json.JSONDecodeError as exc:
+        text = path.read_text(encoding="utf-8-sig")
+    except UnicodeDecodeError as exc:
+        raise GateError(f"{what} {path} is not UTF-8 text") from exc
+    except OSError as exc:
+        raise GateError(f"cannot read {what} {path}: {exc.strerror}") from exc
+    try:
+        return json.loads(text)
+    except (ValueError, RecursionError) as exc:
+        # JSONDecodeError, an integer past Python's digit limit, or nesting too deep.
         raise GateError(f"{what} {path} is not valid JSON: {exc}") from exc
 
 
@@ -477,6 +484,8 @@ def run_check(check: dict, ev: _Evidence) -> dict:
         out.update(outcome="INCONCLUSIVE", reason="JSON pointer not found in evidence file")
     except GateError as exc:
         out.update(outcome="INCONCLUSIVE", reason=str(exc))
+    except OSError:
+        out.update(outcome="INCONCLUSIVE", reason="evidence file is unreadable")
     except TypeError:
         out.update(outcome="INCONCLUSIVE", reason="values cannot be compared")
     return out
@@ -493,7 +502,7 @@ def _combine(results: list[dict]) -> str:
     return "PASS"
 
 
-def _suggest(gate: dict, outcome: str, preregistered: bool) -> dict:
+def _suggest(gate: dict, outcome: str, preregistered: bool, checks_outcome: str | None = None) -> dict:
     direct = gate["coverage"] == "direct"
     if outcome == "PASS":
         status = "supported" if direct else "partially_supported"
@@ -504,6 +513,10 @@ def _suggest(gate: dict, outcome: str, preregistered: bool) -> dict:
         status, reason = None, "a required check failed within a narrower scope; review it as counterevidence"
     elif outcome == "BLOCKED":
         status, reason = None, "an execution-prerequisite gate has not passed"
+        if checks_outcome == "FAIL":
+            # Do not hide a direct falsifier behind the blocked prerequisite.
+            reason += ("; this gate's own required checks also failed (checks_outcome FAIL), "
+                       "so review that failure as counterevidence")
     else:
         status, reason = None, "evidence is missing or incomplete; keep the current status or mark untested"
     if status and not preregistered:
@@ -547,7 +560,7 @@ def evaluate_spec(spec: dict, root: Path, *, now: str, exploratory: bool) -> dic
             "checks_outcome": own,
             "blocked_by": blockers,
             "checks": checks,
-            "claim_suggestion": _suggest(gate, outcome, preregistered),
+            "claim_suggestion": _suggest(gate, outcome, preregistered, own),
         }
         return outcome
 
@@ -650,4 +663,15 @@ def main(argv: Sequence[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
+    try:
+        from _internal.safe_process import use_utf8_stdio
+    except ImportError:  # copied alone, or run with -I / -P: stay stdlib-only
+        def use_utf8_stdio() -> None:
+            for stream in (sys.stdout, sys.stderr):
+                try:
+                    stream.reconfigure(encoding="utf-8", errors="backslashreplace")
+                except (AttributeError, OSError, ValueError):
+                    pass
+
+    use_utf8_stdio()
     sys.exit(main())

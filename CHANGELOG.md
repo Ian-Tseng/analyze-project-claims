@@ -4,6 +4,37 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.18.6] - 2027-01-01
+
+- Start `gh` in `problem_report.py` only through `resolve_executable`, so a
+  `gh.exe` placed in an audited project folder is never run.
+- `claim_gates.py`, `lifecycle_receipt.py`, `long_running_controller.py`,
+  `record_scan.py`, `problem_report.py`, `update_policy.py` and
+  `installation_analytics.py` print JSON with non-ASCII text as UTF-8, so a
+  legacy console code page (for example cp950) no longer crashes them.
+  `reconcile_component_map.py` is unchanged on purpose (it is part of the
+  hashed component-evidence engine); `managed_fleet.py` and
+  `skill_quality_loop.py` do not get the UTF-8 change (`evidence_nomination.py`
+  already printed UTF-8). `claim_gates.py` and `lifecycle_receipt.py` fall back
+  to a stdlib-only reconfigure when run alone or with `-I`.
+- `claim_gates.py`: an integer past Python's digit limit or JSON nested too
+  deeply gives INCONCLUSIVE instead of a traceback.
+- `problem_report.py` and `installation_analytics.py` put their own folder on
+  `sys.path`, so the reporting and analytics services and the maintainer intake
+  can still load them by file path.
+- `claim_gates.py`: evidence that is not UTF-8 or cannot be read gives
+  INCONCLUSIVE, as `claim-gates.md` says; a BLOCKED gate whose own checks
+  failed now says so in its suggestion.
+- Start `gh` without a console window (`run_hidden`), and refuse HTTP redirects
+  for requests that carry an analytics or report token.
+- The `Stop` hook gives up the quality-store lock after 2 seconds instead of
+  outliving the 5-second hook budget; the POSIX lock also waits with a deadline.
+  A busy store stays silent; any other store error prints only its error code
+  to stderr, and the hook still exits 0.
+- Documentation: the fleet quickstart is linked by URL, the coordinator command
+  uses `<python-3> <skill-root>/scripts/...`, and `enable` is described as it
+  behaves.
+
 ## [0.18.5] - 2026-12-14
 
 - Make the Windows Codex `Stop` hook start Python under Codex's elevated

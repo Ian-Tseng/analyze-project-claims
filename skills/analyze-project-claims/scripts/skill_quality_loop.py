@@ -20,6 +20,8 @@ from _internal.skill_quality.store import QualityStore
 
 ANALYZER_VERSION = "1.0.0"
 MAX_HOOK_EVENT_BYTES = contract.MAX_ASSISTANT_MESSAGE_BYTES + 8192
+# hooks/hooks.json gives the Stop hook 5 seconds; leave room for Python startup.
+HOOK_LOCK_TIMEOUT_SECONDS = 2.0
 
 
 def _read_bounded_json(path: Path, *, maximum_bytes: int, label: str) -> object:
@@ -273,7 +275,18 @@ def _run(args: argparse.Namespace) -> dict[str, Any]:
             event = json.loads(raw_event.decode("utf-8"))
         except (UnicodeError, json.JSONDecodeError):
             return {}
-        return store.handle_stop_event(event)
+        store.lock_timeout_seconds = HOOK_LOCK_TIMEOUT_SECONDS
+        try:
+            return store.handle_stop_event(event)
+        except (contract.QualityError, OSError) as exc:
+            # Fail soft: a busy or unwritable store must not block the stop.
+            # The user can still pass the marker to an explicit `consume`.
+            # Contention is expected and stays silent; anything else leaves
+            # one content-free line (the error code only) on stderr.
+            code = exc.code if isinstance(exc, contract.QualityError) else "QUALITY_STATE_IO_ERROR"
+            if code != "QUALITY_STATE_BUSY":
+                print(f"skill_quality_loop hook-stop: {code}", file=sys.stderr)
+            return {}
     if args.command == "conformance":
         now = datetime.now(timezone.utc).replace(microsecond=0)
         receipt = contract.create_receipt(

@@ -271,4 +271,7 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    from _internal.safe_process import use_utf8_stdio
+
+    use_utf8_stdio()
     raise SystemExit(main())

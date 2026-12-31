@@ -64,7 +64,9 @@ Each gate gets one outcome. A failed required check outweighs a missing one:
 - **FAIL:** at least one required check failed;
 - **INCONCLUSIVE:** no check failed, but evidence was missing, unreadable,
   non-numeric or outside the project root, or the gate has no criteria;
-- **BLOCKED:** a prerequisite gate it depends on did not pass.
+- **BLOCKED:** a prerequisite gate it depends on did not pass. The gate's own
+  result stays in `checks_outcome`; when that is `FAIL`, the `claim_suggestion`
+  reason says so, and you should review the failure as counterevidence.
 
 The receipt also records the digest of every evidence file it read, so a later
 change to the evidence is visible.
